@@ -20,5 +20,7 @@ public class ShardBeacons implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Initializing Shard Beacons!");
+		LOGGER.info("Loading config file...");
+		BeaconConfig.load();
 	}
 }

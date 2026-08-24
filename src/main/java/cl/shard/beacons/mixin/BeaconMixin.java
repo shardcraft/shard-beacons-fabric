@@ -1,5 +1,7 @@
 package cl.shard.beacons.mixin;
 
+import cl.shard.beacons.BeaconConfig;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -9,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+
 
 @Mixin(BeaconBlockEntity.class)
 public class BeaconMixin {
@@ -26,9 +29,17 @@ public class BeaconMixin {
 											@Nullable Holder<MobEffect> primary,
 											@Nullable Holder<MobEffect> secondary) {
 
-		// Vanilla: d = (double)(beaconLevel * 10 + 10);
-		// Custom: Let's make it 25 blocks per level + 50 base.
-		int[] range = {0, 16, 32, 64, 128};
-		return (double) range[beaconLevel];
+		int[] range = BeaconConfig.INSTANCE.range;
+
+		// Check if array is correct and return the corresponding value
+		if (beaconLevel >= 0 && beaconLevel < range.length) {
+			return (double)range[beaconLevel];
+		}
+
+		// Return default value if you fugged up the config
+		return d;
+
+		//int[] range = {0, 16, 32, 64, 128};
+		//return (double)range[beaconLevel];
 	}
 }
